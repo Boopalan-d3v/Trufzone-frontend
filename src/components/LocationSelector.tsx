@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import { turfAPI } from '../services/api';
 
 interface LocationSelectorProps {
   selectedCity: string;
@@ -20,7 +20,7 @@ const LocationSelector = ({
   useEffect(() => {
     const fetchCities = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/turfs/cities');
+        const res = await turfAPI.getCities();
         setCities(res.data);
       } catch (err) {
         console.error('Failed to fetch cities:', err);

@@ -1,24 +1,11 @@
 import { useEffect, useState, useCallback } from 'react';
-import axios from 'axios';
 import TurfCard from '../components/TurfCard';
 import LoadingSpinner from '../components/LoadingSpinner';
 import LocationSelector from '../components/LocationSelector';
 import SportCategoryBar from '../components/SportCategoryBar';
 import useGeolocation from '../hooks/useGeolocation';
-
-interface Turf {
-  _id: string;
-  name: string;
-  location: string;
-  city?: string;
-  pricePerHour: number;
-  imageUrl?: string;
-  sports?: string[];
-  rating?: number;
-  totalReviews?: number;
-  distance?: number | null;
-  amenities?: string[];
-}
+import { turfAPI } from '../services/api';
+import type { Turf } from '../services/api';
 
 // Hero background images for slideshow
 const heroImages = [
@@ -54,16 +41,16 @@ const Home = () => {
   const fetchTurfs = useCallback(async () => {
     setLoading(true);
     try {
-      const params = new URLSearchParams();
-      if (selectedCity) params.append('city', selectedCity);
-      if (selectedSport) params.append('sport', selectedSport);
-      if (searchQuery) params.append('search', searchQuery);
+      const params: any = {};
+      if (selectedCity) params.city = selectedCity;
+      if (selectedSport) params.sport = selectedSport;
+      if (searchQuery) params.search = searchQuery;
       if (latitude && longitude) {
-        params.append('lat', latitude.toString());
-        params.append('lng', longitude.toString());
+        params.lat = latitude;
+        params.lng = longitude;
       }
       
-      const res = await axios.get(`http://localhost:5000/api/turfs?${params.toString()}`);
+      const res = await turfAPI.getAll(params);
       setTurfs(res.data);
     } catch (err) {
       console.error('Failed to fetch turfs:', err);

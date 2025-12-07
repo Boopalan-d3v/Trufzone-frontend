@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
-import axios from 'axios';
 import { useToast } from '../components/Toast';
+import { authAPI } from '../services/api';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -19,7 +19,7 @@ const Login = () => {
     setLoading(true);
 
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/login', { email, password });
+      const res = await authAPI.login({ email, password });
       localStorage.setItem('user', JSON.stringify(res.data));
       showToast('success', 'Welcome back!', `Logged in as ${res.data.name}`);
       navigate('/');
@@ -38,9 +38,7 @@ const Login = () => {
       setLoading(true);
       setError('');
       
-      const res = await axios.post('http://localhost:5000/api/auth/google', {
-        credential: credentialResponse.credential
-      });
+      const res = await authAPI.googleAuth(credentialResponse.credential);
       
       localStorage.setItem('user', JSON.stringify(res.data));
       showToast('success', 'Welcome!', `Signed in as ${res.data.name}`);

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
-import axios from 'axios';
 import { useToast } from '../components/Toast';
+import { authAPI } from '../services/api';
 
 const Register = () => {
   const [name, setName] = useState('');
@@ -33,7 +33,7 @@ const Register = () => {
     setLoading(true);
 
     try {
-      await axios.post('http://localhost:5000/api/auth/register', { name, email, password });
+      await authAPI.register({ name, email, password });
       showToast('success', 'Account Created!', 'Please login with your credentials');
       navigate('/login');
     } catch (err: any) {
@@ -51,9 +51,7 @@ const Register = () => {
       setLoading(true);
       setError('');
       
-      const res = await axios.post('http://localhost:5000/api/auth/google', {
-        credential: credentialResponse.credential
-      });
+      const res = await authAPI.googleAuth(credentialResponse.credential);
       
       localStorage.setItem('user', JSON.stringify(res.data));
       showToast('success', 'Welcome to TurfZone!', `Signed up as ${res.data.name}`);

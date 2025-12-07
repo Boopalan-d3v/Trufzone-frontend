@@ -1,22 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import axios from 'axios';
 import { useToast } from '../components/Toast';
 import LoadingSpinner from '../components/LoadingSpinner';
-
-interface Booking {
-  _id: string;
-  turf: {
-    _id: string;
-    name: string;
-    location: string;
-    pricePerHour: number;
-  };
-  date: string;
-  timeSlot: string;
-  status: string;
-  createdAt: string;
-}
+import { bookingAPI } from '../services/api';
+import type { Booking, Turf } from '../services/api';
 
 const MyBookings = () => {
   const [bookings, setBookings] = useState<Booking[]>([]);
@@ -35,7 +22,7 @@ const MyBookings = () => {
 
     const fetchBookings = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/bookings/${user._id}`);
+        const res = await bookingAPI.getUserBookings(user._id);
         // Sort by date descending (newest first)
         const sorted = res.data.sort((a: Booking, b: Booking) => 
           new Date(b.date).getTime() - new Date(a.date).getTime()
@@ -58,7 +45,7 @@ const MyBookings = () => {
     setCancelling(bookingId);
     
     try {
-      await axios.delete(`http://localhost:5000/api/bookings/${bookingId}`);
+      await bookingAPI.cancel(bookingId);
       setBookings(prev => prev.filter(b => b._id !== bookingId));
       showToast('success', 'Booking Cancelled', 'Your booking has been cancelled');
     } catch (err) {
@@ -104,6 +91,8 @@ const MyBookings = () => {
         <div className="bookings-list">
           {bookings.map((booking) => {
             const upcoming = isUpcoming(booking.date);
+            const turfName = typeof booking.turf === 'object' && booking.turf ? (booking.turf as Turf).name : 'Unknown Turf';
+            const turfLocation = typeof booking.turf === 'object' && booking.turf ? (booking.turf as Turf).location : 'Location unavailable';
             
             return (
               <div key={booking._id} className="booking-item">
@@ -112,13 +101,13 @@ const MyBookings = () => {
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 2v20M2 12h20" />
-                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z" />
                   </svg>
                 </div>
 
                 {/* Details */}
                 <div className="booking-item-details">
-                  <div className="booking-item-turf">{booking.turf?.name || 'Unknown Turf'}</div>
+                  <div className="booking-item-turf">{turfName}</div>
                   <div className="booking-item-info">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ marginRight: '4px', verticalAlign: 'middle' }}>
                       <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
@@ -133,7 +122,7 @@ const MyBookings = () => {
                       <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                       <circle cx="12" cy="10" r="3" />
                     </svg>
-                    {booking.turf?.location || 'Location unavailable'}
+                    {turfLocation}
                   </div>
                 </div>
 

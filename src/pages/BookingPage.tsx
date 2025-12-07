@@ -1,17 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import axios from 'axios';
 import { useToast } from '../components/Toast';
 import LoadingSpinner from '../components/LoadingSpinner';
-
-interface Turf {
-  _id: string;
-  name: string;
-  location: string;
-  pricePerHour: number;
-  imageUrl?: string;
-  sports?: string[];
-}
+import { turfAPI, bookingAPI } from '../services/api';
+import type { Turf } from '../services/api';
 
 // Time slots definition
 const TIME_SLOTS = [
@@ -52,8 +44,9 @@ const BookingPage = () => {
   // Fetch turf details
   useEffect(() => {
     const fetchTurf = async () => {
+      if (!turfId) return;
       try {
-        const res = await axios.get(`http://localhost:5000/api/turfs/${turfId}`);
+        const res = await turfAPI.getById(turfId);
         setTurf(res.data);
       } catch (err) {
         console.error('Failed to fetch turf:', err);
@@ -70,7 +63,7 @@ const BookingPage = () => {
     if (date && turfId) {
       const fetchBookedSlots = async () => {
         try {
-          const res = await axios.get(`http://localhost:5000/api/bookings/slots/${turfId}/${date}`);
+          const res = await bookingAPI.getBookedSlots(turfId, date);
           setBookedSlots(res.data.bookedSlots || []);
         } catch (err) {
           console.error('Failed to fetch booked slots:', err);
@@ -96,7 +89,7 @@ const BookingPage = () => {
     setBooking(true);
 
     try {
-      await axios.post('http://localhost:5000/api/bookings', {
+      await bookingAPI.create({
         user: user._id,
         turf: turfId,
         date,
