@@ -1,73 +1,73 @@
-# React + TypeScript + Vite
+# TurfZone Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Overview
+TurfZone is a modern, responsive web application for booking sports turfs. This frontend interface, built with React and Vite, offers users a seamless experience to browse available turfs, check real-time availability, and manage their bookings. It features a clean, professional design utilizing local CSS/Tailwind (as configured) and integrates securely with the TurfZone backend.
 
-Currently, two official plugins are available:
+## Features
+- **User Authentication**: Secure Login and Registration, including Google Sign-In support.
+- **Turf Browser**: Browse available turfs with details and images.
+- **Booking System**: Interactive slot selection and booking management.
+- **User Dashboard**: specific "My Bookings" section to view and manage past/upcoming bookings.
+- **Responsive Design**: Optimized for desktops, tablets, and mobile devices.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech Stack
+- **Framework**: [React](https://react.dev/) (v18+)
+- **Build Tool**: [Vite](https://vitejs.dev/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/) / TypeScript-ready
+- **Styling**: JavaScript/CSS modules or Tailwind CSS (depending on setup)
+- **Routing**: [React Router](https://reactrouter.com/)
+- **HTTP Client**: [Axios](https://axios-http.com/)
+- **Auth**: [React OAuth Google](https://www.npmjs.com/package/@react-oauth/google)
 
-## React Compiler
+## Prerequisites
+- Node.js (v14 or higher)
+- npm (Node Package Manager)
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+## Installation
 
-## Expanding the ESLint configuration
+1.  **Clone the Repository**
+    ```bash
+    git clone <repository_url>
+    cd Turfzone/Frontend
+    ```
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+2.  **Install Dependencies**
+    ```bash
+    npm install
+    ```
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Configuration
+Create a `.env` file in the root `Frontend` directory (or modify `.env.example`) with the required environment variables:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```env
+VITE_GOOGLE_CLIENT_ID=your_google_client_id
+# Add any other API base URLs if dynamic
+# VITE_API_URL=http://localhost:5000/api 
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Running Locally
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+To start the development server:
+```bash
+npm run dev
 ```
+The application will be available at `http://localhost:5173`.
+
+## Building for Production
+
+To build the application for production deployment:
+```bash
+npm run build
+```
+The build artifacts will be stored in the `dist/` directory.
+
+To preview the production build locally:
+```bash
+npm run preview
+```
+
+## Project Structure
+- **src/components**: Reusable UI components (Navbar, Footer, etc.).
+- **src/pages**: Main application pages (Home, Login, BookingPage, etc.).
+- **src/assets**: Static assets like images and global styles.
+- **src/App.tsx**: Main application component and routing setup.

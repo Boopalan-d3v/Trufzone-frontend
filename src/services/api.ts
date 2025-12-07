@@ -5,7 +5,9 @@ import type { AxiosError, AxiosResponse } from 'axios';
 // API CONFIGURATION
 // ===========================================
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+import { API } from '../config/api';
+
+const API_BASE_URL = API.BASE_URL;
 
 // Create axios instance with default config
 const apiClient = axios.create({
